@@ -1,1 +1,1 @@
-Welcome to the API-fecth-data wiki!
+Welcome to the API-fetch-data wiki!
