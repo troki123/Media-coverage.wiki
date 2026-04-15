@@ -12,3 +12,4 @@
 * fixed a bug that caused all the requests for gemini 2.5 to be spent
 ### 15. 4. 2026.
 * team meeting
+* added .gitignore to main
