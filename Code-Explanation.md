@@ -15,4 +15,17 @@ def fetch_news(query):
         "pageSize": 10,
         "apiKey": os.getenv("NEWS_API_KEY")
     }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+    return data["articles"]
+```
+The way fetch_news(query) function works is, it accepts a search term request from a user, then it sends a HTTP request using requests.get(). After the program receives a JSON response containing articles, it extracts the relevant article data in function news_summary. 
+```python
+return jsonify({
+     "articles": [
+        {"title": a["title"], "url": a["url"]}
+        for a in articles # loops through every article
+     ],
+})
 ```
