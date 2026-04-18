@@ -7,11 +7,10 @@ How does our function do that ? It defines a function that first tries calling g
 ## API fetch data
 For the collection of news articles, we have chosen to use a free service model from NewsAPI, which allows us to search for articles and give live headlines, search articles up to a month old and allows us 100 requests per day.
 ### Fetching News Data
-```
+```python
 def fetch_news(query):
     url = "https://newsapi.org/v2/everything"
     params = {
-        # query tells newsapi to give articles related to this keyword
         "q": query,
         "pageSize": 10,
         "apiKey": os.getenv("NEWS_API_KEY")
