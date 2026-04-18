@@ -16,3 +16,5 @@
 * Team meeting
 * Added .gitignore to main
 * Improved frontend design and updated repository structure
+### 18. 4. 2026.
+* Implemented tab-based navigation logic and created Analytics and Sources views
