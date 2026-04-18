@@ -25,7 +25,7 @@ The way fetch_news(query) function works is, it accepts a search term request fr
 return jsonify({
      "articles": [
         {"title": a["title"], "url": a["url"]}
-        for a in articles # loops through every article
+        for a in articles
      ],
 })
 ```
