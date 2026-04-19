@@ -36,3 +36,8 @@ return jsonify({
 * https://newsapi.org/docs
 * https://flask.palletsprojects.com/en/stable/
 * https://www.geeksforgeeks.org/python/flask-tutorial/
+
+## Frontend
+The frontend provides an interactive dashboard for tracking news and AI-driven analysis. The goal is to present complex media data through a clean, user-friendly interface.
+
+Built with React and Tailwind CSS, the app uses a component-based structure for modularity. Navigation is managed via React state and conditional rendering, allowing smooth transitions between views. The code is structured to easily replace current mock data with live API responses in the next development phase.
