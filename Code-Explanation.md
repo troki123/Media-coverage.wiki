@@ -6,7 +6,9 @@ How does our function do that ? It defines a function that first tries calling g
 
 ## API fetch data
 For the collection of news articles, we have chosen to use a free service model from NewsAPI, which allows us to search for articles and give live headlines, search articles up to a month old and allows us 100 requests per day.
+
 For the Python code to be able to receive and send requests to other web applications, we chose to use Flask web framework. Flask was chosen because it provides core features like routing, request handling, template rendering and because of its simplicity. 
+
 As additional help, LLMs like deepseek and chatgpt were used. 
 ### Fetching News Data
 ```python
