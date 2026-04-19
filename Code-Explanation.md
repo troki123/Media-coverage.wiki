@@ -6,6 +6,8 @@ How does our function do that ? It defines a function that first tries calling g
 
 ## API fetch data
 For the collection of news articles, we have chosen to use a free service model from NewsAPI, which allows us to search for articles and give live headlines, search articles up to a month old and allows us 100 requests per day.
+For the Python code to be able to receive and send requests to other web applications, we chose to use Flask web framework. Flask was chosen because it provides core features like routing, request handling, template rendering and because of its simplicity. 
+As additional help, LLMs like deepseek and chatgpt were used. 
 ### Fetching News Data
 ```python
 def fetch_news(query):
@@ -20,7 +22,7 @@ def fetch_news(query):
     data = response.json()
     return data["articles"]
 ```
-The way fetch_news(query) function works is, it accepts a search term request from a user, then it sends a HTTP request using requests.get(). After the program receives a JSON response containing articles, it extracts the relevant article data in function news_summary. 
+The way `fetch_news(query)` function works is, it accepts a search term request from a user, then it sends a HTTP request using `requests.get()`. After the program receives a JSON response containing articles, it extracts the relevant article data in function news_summary. 
 ```python
 return jsonify({
      "articles": [
@@ -29,3 +31,6 @@ return jsonify({
      ],
 })
 ```
+* https://newsapi.org/docs
+* https://flask.palletsprojects.com/en/stable/
+* https://www.geeksforgeeks.org/python/flask-tutorial/
