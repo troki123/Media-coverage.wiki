@@ -1,4 +1,10 @@
-* Explination of how the code works
+* Explanation of how the code works
+
+# Backend
+
+## Backend API - main.py
+
+
 ## AI-summary
 Our code sends a prompt to a Gemini AI model to generate a response (in this case, ASCII art of a flower). If the main model fails due to a 503 error, it automatically retries using a lighter backup model. Finally, it prints the result if successful or an error message if not.
 
@@ -37,11 +43,6 @@ return jsonify({
 * https://flask.palletsprojects.com/en/stable/
 * https://www.geeksforgeeks.org/python/flask-tutorial/
 
-## Frontend
-The frontend provides an interactive dashboard for tracking news and AI-driven analysis. The goal is to present complex media data through a clean, user-friendly interface.
-
-Built with React and Tailwind CSS, the app uses a component-based structure for modularity. Navigation is managed via React state and conditional rendering, allowing smooth transitions between views. The code is structured to easily replace current mock data with live API responses in the next development phase.
-
 ## News search
 
 1. Database Setup: init_db.py
@@ -56,3 +57,8 @@ Smart Fetching (Tavily): Instead of using a basic search engine, we used Tavily 
 AI Filtering (Gemini 2.5 Flash): Even though the search is filtered, Gemini acts as the final editor. It reviews the results and ensures only high-quality text sources remain. We instructed the AI to return data in a Title | URL format. Using the | (pipe) symbol makes it super easy for Python to split the text and save it into the database correctly.
 
 Saving the Data: As soon as Gemini generates the list, the program takes the current time as the "Session ID" and commits everything to the SQLite database. It then prints a confirmation in the terminal so we know exactly how many sources were saved.
+
+## Frontend
+The frontend provides an interactive dashboard for tracking news and AI-driven analysis. The goal is to present complex media data through a clean, user-friendly interface.
+
+Built with React and Tailwind CSS, the app uses a component-based structure for modularity. Navigation is managed via React state and conditional rendering, allowing smooth transitions between views. The code is structured to easily replace current mock data with live API responses in the next development phase.
