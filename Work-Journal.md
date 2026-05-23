@@ -1,3 +1,14 @@
+### 23. 5. 2026.
+* Implemented Global Exception Handling
+* Created core folder:
+** Moved Logger to core folder
+** Moved Global Exception Handler to core folder 
+
+### 22. 5. 2026.
+* Implemented Logger
+* Turned fetch_data.py in to main.py
+
+
 ### 15. 3. 2026
 * Started frontend development and created project structure
 ### 2. 4. 2026
