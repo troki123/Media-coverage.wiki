@@ -58,7 +58,7 @@ AI Filtering (Gemini 2.5 Flash): Even though the search is filtered, Gemini acts
 
 Saving the Data: As soon as Gemini generates the list, the program takes the current time as the "Session ID" and commits everything to the SQLite database. It then prints a confirmation in the terminal so we know exactly how many sources were saved.
 
-## Frontend
+# Frontend
 The frontend provides an interactive dashboard for tracking news and AI-driven analysis. The goal is to present complex media data through a clean, user-friendly interface.
 
 Built with React and Tailwind CSS, the app uses a component-based structure for modularity. Navigation is managed via React state and conditional rendering, allowing smooth transitions between views. The code is structured to easily replace current mock data with live API responses in the next development phase.
