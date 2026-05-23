@@ -6,8 +6,10 @@
 
 ### 22. 5. 2026.
 * Implemented Logger
-* Turned fetch_data.py in to main.py
 
+### 16. 5. 2026.
+* Renamed fetch_data.py to main.py
+* Ai summary logic turned to class, imported to main.py, Made in to a endpoint route in api
 
 ### 15. 3. 2026
 * Started frontend development and created project structure
