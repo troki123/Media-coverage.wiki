@@ -1,3 +1,16 @@
+### 23. 5. 2026.
+* Implemented Global Exception Handling
+* Created core folder:
+   * Moved Logger to core folder
+   * Moved Global Exception Handler to core folder 
+
+### 22. 5. 2026.
+* Implemented Logger
+
+### 16. 5. 2026.
+* Renamed fetch_data.py to main.py
+* Ai summary logic turned to class, imported to main.py, Made in to a endpoint route in api
+
 ### 15. 3. 2026
 * Started frontend development and created project structure
 ### 2. 4. 2026
@@ -16,3 +29,5 @@
 * Team meeting
 * Added .gitignore to main
 * Improved frontend design and updated repository structure
+### 18. 4. 2026.
+* Implemented tab-based navigation logic and created Analytics and Sources views
