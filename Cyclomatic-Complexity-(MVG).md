@@ -74,5 +74,8 @@ Using Predicate Nodes (Decision Points)
 The alternative formula counts the number of decision points in the code:
   M = 1 + number of branching conditions
 In this specific function, there is exactly one conditional branch (if response and response.text:).  
-M = 1 + 1 = 2$$
+M = 1 + 1 = 2
+
+<img width="1036" height="424" alt="image" src="https://github.com/user-attachments/assets/f8d351ed-14b2-4d7d-bf4b-49a93f94c37c" />
+
 
