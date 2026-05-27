@@ -1,3 +1,8 @@
+### 17.5.2026
+* AI summary functionality has been moved into the GeminiSummarize class
+* api_key, client, primary_model, and fallback_model are now class variables
+* The implementation of the Gemini model selection logic, including response retrieval, has been moved into the _generate_with_fallback(self, prompt) method.
+* The get_summary method accepts a string parameter containing the article text. It includes a local variable called structured_prompt to obtain the desired response format from Gemini. The method calls _generate_with_fallback(), and if a response is received, it returns the response as text; otherwise, it returns "Response was not received"
 ### 17.4.2026
 * Created a new sub-issue
 * Updated the projects dokumentation
