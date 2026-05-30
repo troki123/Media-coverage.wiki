@@ -33,6 +33,6 @@
 * Implemented tab-based navigation logic and created Analytics and Sources views
 ### 21. 5. 2026.
 * Added additional filters from the newsapi library(will show newest related articles, will show articles only in english)
-### 30.5. 2026.
+### 30. 5. 2026.
 * Team meeting related to the finishing of the project
 * Started to work on code that will extract the contents of news articles
