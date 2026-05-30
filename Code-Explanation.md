@@ -24,27 +24,26 @@ Overall, the code provides an automated pipeline that takes article content, gen
 
 In short it looks like this: 
 ```
-Članci iz baze
-      │
-      ▼
-Podjela na manje grupe
-      │
-      ▼
-Gemini API
-      │
-      ▼
-JSON odgovor
-      │
-      ▼
-Parsiranje
-      │
-      ▼
-UPDATE media_news.summary
-      │
-      ▼
-Commit u bazu
+                            Članci iz baze
+                                │
+                                ▼
+                            Podjela na manje grupe
+                                │
+                                ▼
+                            Gemini API
+                                │
+                                ▼
+                            JSON odgovor
+                                │
+                                ▼
+                            Parsiranje
+                                │
+                                ▼
+                            UPDATE media_news.summary
+                                │
+                                ▼
+                            Commit u bazu
 ```
-
 ## API fetch data
 For the collection of news articles, we have chosen to use a free service model from NewsAPI, which allows us to search for articles and give live headlines, search articles up to a month old and allows us 100 requests per day.
 
