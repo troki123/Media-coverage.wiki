@@ -6,9 +6,44 @@
 
 
 ## AI-summary
-Our code sends a prompt to a Gemini AI model to generate a response (in this case, ASCII art of a flower). If the main model fails due to a 503 error, it automatically retries using a lighter backup model. Finally, it prints the result if successful or an error message if not.
+This code implements an AI-powered article summarization system using Google's Gemini API and an SQLite database. The main purpose of the `GeminiSummarize` class is to process multiple news articles, generate structured summaries for them, and store the results directly in the database.
 
-How does our function do that ? It defines a function that first tries calling gemini-2.5-flash. If an exception occurs, it checks whether the error is a 503 (service unavailable). If so, it retries the same request using gemini-2.5-flash-lite. The function returns the first successful response or None if both attempts fail, and the main script then prints the output accordingly.
+The system uses Pydantic models (`ArticleSummaryItem` and `BatchSummaryResponse`) to define the exact JSON structure that Gemini must return. This ensures that every generated summary is linked to the correct database record through its `row_id`, making the output reliable and easy to process automatically.
+
+When initialized, the class creates a Gemini client using the API key stored in the environment, defines a primary model (`gemini-2.5-flash`) and a fallback model (`gemini-2.5-flash-lite`), and sets the path to the SQLite database. This setup prepares the application for both AI communication and database updates.
+
+The `_generate_with_fallback()` method is responsible for sending prompts to Gemini. It forces the model to return structured JSON according to the predefined Pydantic schema and uses a low temperature setting to reduce randomness. If the primary Gemini model becomes unavailable and returns a 503 error, the method automatically switches to the fallback model. This improves the reliability of the application and reduces the chance of failed summarization requests.
+
+The main processing logic works with batches of articles rather than handling articles one by one. Articles are divided into smaller chunks and sent to Gemini together. For each chunk, a structured prompt is created that instructs Gemini to summarize every article, produce a short paragraph describing the main event, and include exactly three bullet points containing key details.
+
+After Gemini returns a response, the JSON output is parsed and validated. Each summary contains the original database row identifier, allowing the program to match summaries with the correct articles. The generated summaries are then written back into the `summary` column of the `media_news` table using SQL `UPDATE` statements.
+
+Once all article batches have been processed, the application commits the changes to the database and closes the database connection. Throughout the entire process, logging is used to record successful operations, processing progress, API failures, database errors, and model-switching events. This makes monitoring and debugging significantly easier.
+
+Overall, the code provides an automated pipeline that takes article content, generates AI summaries in bulk, handles API failures through a fallback mechanism, and stores the results directly in the database, making large-scale news summarization efficient and reliable.
+
+In short it looks like this: 
+```
+Članci iz baze
+      │
+      ▼
+Podjela na manje grupe
+      │
+      ▼
+Gemini API
+      │
+      ▼
+JSON odgovor
+      │
+      ▼
+Parsiranje
+      │
+      ▼
+UPDATE media_news.summary
+      │
+      ▼
+Commit u bazu
+```
 
 ## API fetch data
 For the collection of news articles, we have chosen to use a free service model from NewsAPI, which allows us to search for articles and give live headlines, search articles up to a month old and allows us 100 requests per day.
