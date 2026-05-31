@@ -33,6 +33,11 @@
 * Implemented tab-based navigation logic and created Analytics and Sources views
 ### 21. 5. 2026.
 * Added additional filters from the newsapi library(will show newest related articles, will show articles only in english)
+### 29. 6. 2026.
+* Integrated the content extraction module with the SQLite media_news database schema
+* Tested SQLite local database integration using the sqlite3 CLI tool to verify structured storage consistency
 ### 30. 5. 2026.
 * Team meeting related to the finishing of the project
 * Started to work on code that will extract the contents of news articles
+### 31. 5. 2026.
+* Brought the frontend layout and UI component states to their final production-ready state
