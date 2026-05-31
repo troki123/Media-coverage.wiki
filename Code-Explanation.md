@@ -3,6 +3,114 @@
 # Backend
 
 ## Backend API - main.py
+Welcome to the backend infrastructure documentation. This service is a Flask-based REST API designed to handle article searching and orchestrate automated, high-performance batch text summarization utilizing Google Gemini AI.
+### 1. Architectural Overview
+The system follows a modular, layer-oriented structure that isolates routing, configuration, and heavy AI business logic.
+
+- Routing & Validation Layer (main.py): Acts as the primary orchestrator. It sets up Flask, registers documentation tools, global handlers, and basic query parameter validation.
+
+- AI Service Layer (GeminiSumarize): Encapsulates the token-saving batch pipeline, structural mapping via Pydantic, and automatic 503 model fallbacks.
+
+- Data Layer (init_db.py): Self-initializes and verifies database consistency upon application launch.
+
+### 2. Global Initialization & Configurations
+When the application starting script executes, it triggers a chain of setup procedures to ensure core dependencies are up and active:
+
+```text
+# System Setup Sequence
+setup_logging()           # Configures structured logs across console/files
+setup_database()          # Ensures SQLite app.db and media_news table exist
+load_dotenv()             # Loads background environmental tokens (API Keys)
+register_error_handlers() # Catches unhandled crashes and maps clean JSON responses
+```
+### 3. API Endpoint Reference
+#### 🌐 Search Endpoint
+GET /search
+Description:
+Initiates a global external fetch process targeting incoming media streams and articles based on user-provided text query variables.
+
+Note: The core data parsing implementation for this handler is currently in development.
+
+Query Parameters:
+
+
+Parameter | Type   | Required | Default    | Description
+----------| ------ | -------- | ---------- | ----------------------------------------------
+q         | string | No       | technology | Context keyword used for matching targeted feed payloads.
+
+- Success Response (Status: 200 OK): 
+```text 
+JSON
+{ 
+"uspjeh" 
+}
+```
+
+#### 🤖 Summary Endpoint
+GET /summary
+Description:
+Triggers the intelligent batch summarization process. It dynamically extracts unsummarized database slices associated with a fixed search_id, chunks them into sets of 10, executes safe JSON-structured queries against Gemini API, and updates local system storage files.
+
+Query Parameters:
+
+
+Parameter | Type | Required | Default | Description
+-- | -- | -- | -- | --
+search_id | integer | Yes | None | The target database tracking identifier used to slice pending row articles.
+
+- Success Response (Status: 200 OK):
+```text
+JSON
+{
+  "message": "Processing complete. Successfully summarized 13 out of 13 articles across dynamic chunks!"
+}
+```
+Error Responses:
+
+- Status: 400 Bad Request (Missing ID)
+```text
+JSON
+{
+  "error": "Missing required parameter: search_id"
+}
+```
+- Status: 400 Bad Request (Invalid Data Type)
+```text
+JSON
+{
+  "error": "Parameter search_id must be an integer"
+}
+```
+### 4. Internal Mechanics & Third-Party Tooling
+#### Automated API Interactive UI (Flasgger)
+The project utilizes Flasgger (Swagger UI) to render visual, interactive blueprints of the live backend. Every route contains a structured YAML docstring that exposes input expectations and schema output definitions directly to frontend teams.
+
+Local Documentation Dashboard: 
+- http://127.0.0.1:5000/apidocs/
+- http:localhost:5000/apidocs/
+
+#### Multi-Origin Access Handling (CORS)
+Cross-Origin Resource Sharing (CORS(app)) is globally injected into the instance wrapper. This setting prevents security blocks when alternative user interfaces (e.g., React, Vue, or local extensions) try to execute network tasks against these endpoints.
+
+### 5. Local Execution Guide
+#### Prerequisites
+Ensure your active virtual environment (venv) contains all pinned system variables within a .env configuration file located at the root directory:
+
+```text
+GOOGLE_API_KEY=your_gemini_api_token_here
+NEWS_API_KEY=your_news_api_token_here
+```
+
+#### Starting the Server
+-Activate your local virtual shell framework (venv).
+
+-Run the main routing loop initialization:
+
+```text
+python app.py
+```
+The server will mount on local host address http://127.0.0.1:5000/ with interactive active hot-reloads turned on (debug=True).
+
 
 
 ## AI-summary
