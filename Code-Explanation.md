@@ -38,7 +38,8 @@ Parameter | Type   | Required | Default    | Description
 ----------| ------ | -------- | ---------- | ----------------------------------------------
 q         | string | No       | technology | Context keyword used for matching targeted feed payloads.
 
-- Success Response (Status: 200 OK): 
+Success Response: 
+- Status: 200 OK: 
 ```text 
 JSON
 { 
@@ -58,7 +59,8 @@ Parameter | Type | Required | Default | Description
 -- | -- | -- | -- | --
 search_id | integer | Yes | None | The target database tracking identifier used to slice pending row articles.
 
-- Success Response (Status: 200 OK):
+Success Response: 
+- Status: 200 OK:
 ```text
 JSON
 {
